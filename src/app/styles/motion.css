@@ -1,0 +1,385 @@
+@layer base {
+    :root {
+        --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+        --ease-change: cubic-bezier(0.4, 0, 0.2, 1);
+        --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
+        --duration-reveal: 800ms;
+        --duration-scene: 700ms;
+        --duration-detail: 300ms;
+        --duration-parallax: 450ms;
+        --duration-answer: 350ms;
+        --duration-lift: 280ms;
+        --duration-toast: 200ms;
+        --cycle-light: 29s;
+        --cycle-horizon: 31s;
+        --cycle-ripple: 12s;
+        --cycle-reflection: 17s;
+        --cycle-shade: 35s;
+        --cycle-marquee: 60s;
+        --cycle-dish: 7s;
+        --cycle-leaf: 6s;
+        --cycle-caption: 8s;
+        --cycle-pulse: 3s;
+        --delay-caption: 2s;
+        --delay-line: 120ms;
+        --delay-description: 300ms;
+        --delay-actions: 400ms;
+        --offset-line: 22px;
+        --offset-block: 25px;
+        --delay-card: 48ms;
+        --delay-follow: calc(2 * var(--delay-card));
+
+        --route-enter: var(--duration-screen) var(--ease-enter);
+        --duration-loading: 1.4s;
+        --transition-lift: translate var(--duration-screen) var(--ease-enter);
+        --enter-card: reveal var(--duration-recipe) var(--ease-enter) backwards;
+        --delay-loading: 160ms;
+        --enter-offset: 0.375rem;
+        --exit-offset: 0.25rem;
+        --enter-scale: 0.985;
+        --exit-scale: 0.99;
+        --press-offset: 1px;
+        --hover-scale: 1.08;
+        --transition-theme:
+            background-color var(--duration-theme) var(--ease-change),
+            border-color var(--duration-theme) var(--ease-change);
+        --transition-field:
+            border-color var(--duration-field) var(--ease-change),
+            box-shadow var(--duration-field) var(--ease-change),
+            background-color var(--duration-field) var(--ease-change),
+            color var(--duration-field) var(--ease-change);
+        --transition-control:
+            background-color var(--duration-hover) var(--ease-change),
+            color var(--duration-hover) var(--ease-change),
+            border-color var(--duration-hover) var(--ease-change),
+            translate var(--duration-press) var(--ease-change),
+            filter var(--duration-hover) var(--ease-change);
+        --enter-content: reveal var(--duration-screen) var(--ease-enter) backwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --delay-card: 0ms;
+            --delay-loading: 0ms;
+        }
+    }
+}
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(var(--enter-offset));
+    }
+}
+@keyframes text-enter {
+    from {
+        opacity: 0;
+        transform: translateY(var(--offset-line));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes loading {
+    50% {
+        opacity: 0.52;
+    }
+}
+@keyframes confirm {
+    from {
+        scale: var(--enter-scale);
+        opacity: 0.5;
+    }
+    45% {
+        scale: 1.1;
+    }
+}
+@keyframes slide-up {
+    from {
+        transform: translateY(var(--enter-offset));
+    }
+}
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+@layer components {
+    .skeleton {
+        background-color: var(--color-surface-secondary);
+    }
+    .hero-copy > h1 > span {
+        display: block;
+    }
+    .site .sequence > * {
+        transition:
+            var(--transition-theme),
+            box-shadow var(--duration-detail),
+            var(--transition-lift);
+    }
+    .site .hero-caption {
+        transition:
+            var(--transition-theme),
+            translate var(--duration-parallax) var(--ease-glide);
+    }
+    .site .action,
+    .site button.ui-button:enabled {
+        transition:
+            translate var(--duration-lift) var(--ease-glide),
+            box-shadow var(--duration-detail),
+            background-color var(--duration-theme),
+            border-color var(--duration-theme),
+            color var(--duration-theme);
+    }
+    .site header [role='img'] {
+        transition: transform calc(2 * var(--duration-detail)) var(--ease-glide);
+    }
+    .site .sequence .panel > svg {
+        transition: transform var(--duration-detail);
+    }
+    .site .story-scene > :is(img, div) {
+        transition:
+            transform var(--duration-scene) var(--ease-glide),
+            var(--transition-theme);
+    }
+    .site :is(.action, button) svg:not(.animate-spin) {
+        transition: var(--transition-lift);
+    }
+
+    .site
+        :where(
+            header,
+            footer,
+            .bottom-nav,
+            .panel,
+            .bg-soft,
+            .bg-surface,
+            .bg-background,
+            .recipe-photo,
+            dialog
+        ) {
+        transition: var(--transition-theme);
+    }
+    .site :where(.nav-item, .pill, button, button > span, summary svg, label > span) {
+        transition: var(--transition-control);
+    }
+    .site :is(.action, button:enabled):active {
+        translate: 0 var(--press-offset);
+    }
+    .site button:enabled:where(:not(.ui-button)) {
+        transition: var(--transition-control);
+    }
+    .site summary svg {
+        transition:
+            rotate var(--duration-detail) ease,
+            background-color var(--duration-detail) ease;
+    }
+    .site .recipe-photo {
+        transition:
+            var(--transition-theme),
+            transform var(--duration-reveal) var(--ease-glide),
+            filter var(--duration-scene);
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .site .sequence > .panel:has(a, button):hover,
+        .site .sequence > a.panel:hover {
+            box-shadow: 0 20px 45px rgb(36 43 25 / 8%);
+            border-color: color-mix(in srgb, var(--color-text) 50%, transparent);
+        }
+        .sequence .panel:hover > svg {
+            transform: rotate(-10deg);
+        }
+        .site header a:hover [role='img'] {
+            transform: rotate(70deg);
+        }
+        .site :is(.action, button.ui-button:enabled):not(:active):hover {
+            translate: 0 -4px;
+            box-shadow: 0 10px 24px rgb(165 183 77 / 25%);
+            background-color: color-mix(in srgb, var(--color-brand) 82%, white);
+            filter: none;
+        }
+        .site
+            :is(
+                .action.secondary,
+                button.ui-button.bg-surface:enabled,
+                button.ui-button.bg-accent:enabled
+            ):hover {
+            background-color: var(--color-soft);
+            box-shadow: 0 10px 24px rgb(36 43 25 / 10%);
+            color: var(--color-text);
+        }
+        .site .action:hover svg,
+        .site button:enabled:hover:not(:active) svg {
+            translate: 0 -1px;
+        }
+        .sequence a:hover .recipe-photo,
+        .sequence a:focus-visible .recipe-photo {
+            transform: scale(var(--hover-scale));
+            filter: saturate(1.09);
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        html:has(.site) {
+            scroll-behavior: smooth;
+        }
+        @variant max-lg {
+            [data-floating][data-scrolled] header:not(:has(:focus-visible)) {
+                transition:
+                    var(--transition-theme),
+                    transform var(--duration-screen) var(--ease-enter),
+                    opacity var(--duration-hover) ease-out;
+            }
+        }
+        .story-scene > img {
+            transform: rotate(-8deg) translate(3%, 6%);
+        }
+        .story-scene > div {
+            transform: rotate(7deg);
+            box-shadow: 0 20px 34px rgb(51 57 41 / 12%);
+        }
+        .story-scene[data-step='1'] > img {
+            transform: rotate(-17deg) translate(-1%, 12%) scale(0.91);
+        }
+        .story-scene[data-step='1'] > div {
+            transform: rotate(1deg) translate(-14%, -6%) scale(1.05);
+        }
+        .story-scene[data-step='2'] > img {
+            transform: rotate(-12deg) translate(5%, 10%) scale(0.83);
+        }
+        .story-scene[data-step='2'] > div {
+            transform: rotate(-3deg) translate(-27%, -8%) scale(1.11);
+        }
+
+        .route:not(:has(.page, .pending, .hero)) {
+            animation: fade-in var(--duration-screen) var(--ease-enter);
+        }
+        .route .page:not(.pending) {
+            animation: fade-in var(--route-enter);
+        }
+        .route .recipe-details {
+            animation: var(--enter-card);
+        }
+        .result-number,
+        .site :is([role='alert']:not(.field-message), [role='status']:not(.pending)) {
+            --enter-offset: 1rem;
+            animation: reveal var(--duration-toast) ease backwards;
+        }
+        .sequence > [data-entered],
+        .reveal-block[data-entered] {
+            --enter-offset: var(--offset-block);
+            animation:
+                fade-in var(--duration-reveal) ease backwards,
+                slide-up var(--duration-reveal) var(--ease-glide) backwards;
+        }
+        .sequence > [data-waiting]:not(:focus-within),
+        .reveal-block[data-waiting]:not(:focus-within) {
+            opacity: 0;
+        }
+        .hero-copy > h1 > span,
+        .hero-copy > h1 + p,
+        .hero-copy > div {
+            animation: text-enter var(--duration-reveal) ease backwards;
+            animation-delay: var(--stagger, 0ms);
+        }
+        .hero-copy > h1 > span:nth-child(2) {
+            --stagger: var(--delay-line);
+        }
+        .hero-copy > h1 > span:nth-child(3) {
+            --stagger: calc(2 * var(--delay-line));
+        }
+        .hero-copy > h1 + p {
+            --stagger: var(--delay-description);
+        }
+        .hero-copy > div {
+            --stagger: var(--delay-actions);
+        }
+        .site details[open] p {
+            animation: text-enter var(--duration-answer) ease backwards;
+        }
+        .site :is(button[aria-pressed='true'] > span > svg, input:checked + span > svg) {
+            animation: confirm var(--duration-screen) var(--ease-enter);
+        }
+        .site dialog[data-appearance='menu'] nav > a {
+            animation: var(--enter-content);
+        }
+        .site dialog[data-appearance='menu'] nav > a:nth-child(n + 2) {
+            animation-delay: var(--delay-card);
+        }
+        .site dialog[data-appearance='menu'] nav > a:nth-child(n + 4) {
+            animation-delay: var(--delay-follow);
+        }
+        .site .reveal-block:focus-within,
+        .site :is(.sequence, .hero-copy) > :focus-within {
+            animation-duration: 0s;
+            animation-delay: 0s;
+        }
+        .route .skeleton {
+            animation: loading var(--duration-loading) ease-in-out infinite;
+        }
+        .route .pending {
+            animation: fade-in var(--duration-hover) var(--ease-enter) var(--delay-loading)
+                backwards;
+        }
+        .site dialog {
+            opacity: 0;
+            transform: translateY(var(--exit-offset)) scale(var(--exit-scale));
+            transition:
+                opacity var(--duration-hover) var(--ease-exit),
+                transform var(--duration-hover) var(--ease-exit);
+            @supports (transition-behavior: allow-discrete) {
+                transition-property: opacity, transform, overlay, display;
+                transition-behavior: allow-discrete;
+            }
+        }
+        .site dialog[data-appearance='menu'] {
+            transform-origin: top right;
+            --enter-offset: -0.625rem;
+            --exit-offset: -0.375rem;
+        }
+        .site dialog::backdrop {
+            opacity: 0;
+            transition: opacity var(--duration-hover) var(--ease-exit);
+            @supports (transition-behavior: allow-discrete) {
+                transition-property: opacity, overlay, display;
+                transition-behavior: allow-discrete;
+            }
+        }
+        .site dialog[open],
+        .site dialog[open]::backdrop {
+            opacity: 1;
+            transform: none;
+            transition-duration: var(--duration-screen);
+            transition-timing-function: var(--ease-enter);
+        }
+        .site dialog:not([open]),
+        .site dialog:not([open])::backdrop {
+            pointer-events: none;
+        }
+        @starting-style {
+            .site dialog[open] {
+                opacity: 0;
+                transform: translateY(var(--enter-offset)) scale(var(--enter-scale));
+            }
+            .site dialog[open]::backdrop {
+                opacity: 0;
+            }
+        }
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:has(.site) {
+        scroll-behavior: auto;
+    }
+    .site,
+    .site::before,
+    .site *,
+    .site *::before,
+    .site *::after,
+    .site dialog::backdrop {
+        animation: none;
+        transition: none;
+    }
+    .site :is(.action, button:enabled):active {
+        translate: none;
+    }
+}

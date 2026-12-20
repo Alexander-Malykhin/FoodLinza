@@ -1,0 +1,21 @@
+@layer base {
+    html {
+        @apply bg-background font-sans text-body text-text;
+    }
+
+    @media (forced-colors: none) and (prefers-contrast: no-preference) {
+        html:has(.site) {
+            scrollbar-width: none;
+        }
+    }
+
+    body {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+    }
+}
